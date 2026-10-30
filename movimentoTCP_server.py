@@ -18,21 +18,20 @@ def main():
     server.bind(("0.0.0.0", 12000))
     server.listen(1)
     try:
-        while True:
-            conn, indirizzo = server.accept()
-            connesso = True
-            while connesso:
-                dati = conn.recv(BUFFER).decode()
-                if not dati:
+        conn, indirizzo = server.accept()
+        connesso = True
+        while connesso:
+            dati = conn.recv(BUFFER).decode()
+            if not dati:
+                break
+            for c in dati.upper():
+                if c == "X":
+                    connesso = False
                     break
-                for c in dati.upper():
-                    if c == "X":
-                        connesso = False
-                        break
-                    if c in COMANDI:
-                        COMANDI[c]()
-            ab.stop()
-            conn.close()
+                if c in COMANDI:
+                    COMANDI[c]()
+        ab.stop()
+        conn.close()
     finally:
         ab.cleanup()
         server.close()
