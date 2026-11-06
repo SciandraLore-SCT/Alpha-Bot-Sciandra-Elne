@@ -5,6 +5,7 @@ IP = "AB43"
 PORTA = 12000
 TASTI = ("W", "A", "S", "D", "+", "-")
 
+
 def main():
     s = socket.create_connection((IP, PORTA))
     premuti = set()
