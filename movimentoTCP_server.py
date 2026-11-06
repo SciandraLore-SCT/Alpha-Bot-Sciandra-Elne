@@ -10,6 +10,7 @@ COMANDI = {
     "S": ab.backward,
     "A": ab.left,
     "D": ab.right,
+    "P": ab.stop,
     "+": ab.increase_speed,
     "-": ab.decrease_speed
 }
