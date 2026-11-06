@@ -15,6 +15,9 @@ class AlphaBot:
         self.EN_A = 6
         self.EN_B = 26
 
+        self.SENSORE_DX = 16
+        self.SENDORE_SX = 19
+
         GPIO.setup(self.IN1, GPIO.OUT)
         GPIO.setup(self.IN2, GPIO.OUT)
         GPIO.setup(self.IN3, GPIO.OUT)
@@ -31,6 +34,15 @@ class AlphaBot:
         self.pwm_b.start(self._speed)
 
         self.stop()
+
+    def sensoriYES(self):
+        return self.sensoreDX and self.sensoreSX
+
+    def sensoreDX(self):
+        return GPIO.input(self.SENSORE_DX) == GPIO.HIGH
+
+    def sensoreSX(self):
+        return GPIO.input(self.SENDORE_SX) == GPIO.HIGH
 
     @property
     def speed(self):

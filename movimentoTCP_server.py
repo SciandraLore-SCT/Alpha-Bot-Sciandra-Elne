@@ -28,10 +28,13 @@ def main():
             if not dati:
                 break
             for c in dati.upper():
-                if c == "X":
+                if ab.sensoriYES() and c in ("A", "D", "W"):
+                    COMANDI["P"]()
+                    continue
+                elif c == "X":
                     connesso = False
                     break
-                if c in COMANDI:
+                elif c in COMANDI:
                     COMANDI[c]()
         ab.stop()
         conn.close()
