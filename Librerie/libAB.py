@@ -36,7 +36,7 @@ class AlphaBot:
         self.stop()
 
     def sensoriYES(self):
-        return self.sensoreDX and self.sensoreSX
+        return self.sensoreDX() and self.sensoreSX()
 
     def sensoreDX(self):
         return GPIO.input(self.SENSORE_DX) == GPIO.HIGH
