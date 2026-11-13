@@ -1,5 +1,6 @@
 import socket
 import Librerie.libAB as AB
+import dbManager.db_manager as db
 
 ab = AB.AlphaBot()
 
@@ -15,6 +16,34 @@ COMANDI = {
     "-": ab.decrease_speed
 }
 
+def autenticazione(conn):
+    while True:
+        dati = conn.recv(BUFFER).decode()
+        if not dati:
+            return False
+
+        nome, psw = dati.split("\n", 1)
+        if db.verifica(nome, psw):
+            conn.sendall("s".encode())
+            return True
+
+        conn.sendall("n".encode())
+
+def movimenti(conn, tastoUscitaProgramma):
+    while True:
+        dati = conn.recv(BUFFER).decode()
+        if not dati:
+            return
+        for c in dati.upper():
+            if ab.sensoriYES() and c in ("A", "D", "W"):
+                COMANDI["P"]()
+                continue
+            elif c == tastoUscitaProgramma:
+                connesso = False
+                return
+            elif c in COMANDI:
+                COMANDI[c]()
+
 def main():
     server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
@@ -22,20 +51,14 @@ def main():
     server.listen(1)
     try:
         conn, indirizzo = server.accept()
-        connesso = True
-        while connesso:
-            dati = conn.recv(BUFFER).decode()
-            if not dati:
-                break
-            for c in dati.upper():
-                if ab.sensoriYES() and c in ("A", "D", "W"):
-                    COMANDI["P"]()
-                    continue
-                elif c == "X":
-                    connesso = False
-                    break
-                elif c in COMANDI:
-                    COMANDI[c]()
+
+        db.main()
+        connesso = autenticazione(conn)
+
+        if connesso:
+            tastoUscitaProgramma = conn.recv(BUFFER).decode()
+            movimenti(conn, tastoUscitaProgramma)
+        
         ab.stop()
         conn.close()
     finally:
