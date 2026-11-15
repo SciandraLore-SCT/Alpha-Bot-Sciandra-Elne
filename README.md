@@ -5,9 +5,9 @@
 ## Struttura presente nel AlphaBot 
 
 --es-mv
-  |- auth
   |- comandi
   |- db
+  |  |-db-db
   |- Librerie
   -- olds
 
