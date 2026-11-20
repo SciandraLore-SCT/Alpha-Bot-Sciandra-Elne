@@ -26,3 +26,11 @@ deve risultare in questo modo:
   |- olds_programm
   |  | ...
 
+
+## Ultimo aggiornamento legato alla logica
+
+  La logica di base è di un AlphaBot che controlla due ruote, possiede sensori di prossimità oltre ad una antenna wi-fi
+  l'obbiettivo attuale è riuscire a farlo muovere da una tastiera per un client, inoltre per il client accedervi ai comandi 
+  deve superare un controllo di login e poi niente non so che altro scrivere
+
+
