@@ -39,6 +39,7 @@ def autenticazione(s):
     for tentativo in range(N_TENTATIVI_LOGIN, 0, -1):
         print(f"> restano {tentativo} tentativi")
         nome = input("> nome utente: ")
+        print(nome)
         psw = input("> password utente: ")
 
         s.sendall(f"{nome}\n{psw}".encode())

@@ -1,6 +1,6 @@
 import socket
 import Librerie.libAB as AB
-import dbManager.db_manager as db
+import db_manager as db
 
 ab = AB.AlphaBot()
 
@@ -23,6 +23,7 @@ def autenticazione(conn):
             return False
 
         nome, psw = dati.split("\n", 1)
+        print(f"nome: {nome}\npassword: {psw}")
         if db.verifica(nome, psw):
             conn.sendall("s".encode())
             return True
@@ -49,10 +50,10 @@ def main():
     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     server.bind(("0.0.0.0", 12000))
     server.listen(1)
+    print("server avviato...")
     try:
         conn, indirizzo = server.accept()
-
-        db.main()
+        print("client collegato...")
         connesso = autenticazione(conn)
 
         if connesso:

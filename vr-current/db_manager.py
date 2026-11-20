@@ -1,46 +1,50 @@
 import sqlite3
 
-DB = "~/es-mv/db/db-db/utenti.db"
+DB = "./db/utenti.db"
 
 
 def init_db():
-    db = sqlite3.connect(DB)
+    conn = sqlite3.connect(DB)
+    db = conn.cursor()
     db.execute("""
-        CREATE TABLE IF NOT EXISTS "utenti" (
+        CREATE TABLE IF NOT EXISTS "utentiEpsw" (
             "id"          INTEGER NOT NULL,
             "nome_utente" TEXT NOT NULL UNIQUE,
             "password"    TEXT NOT NULL,
             PRIMARY KEY("id")
         )
     """)
-    db.commit()
-    db.close()
+    conn.commit()
+    conn.close()
 
 
 def crea_utente(nome, password):
-    db = sqlite3.connect(DB)
+    conn = sqlite3.connect(DB)
+    db = conn.cursor()
     try:
         db.execute(
-            "INSERT INTO utenti (nome_utente, password) VALUES (?, ?)",
-            (nome, password),
+            "INSERT INTO utentiEpsw (nome_utente, password) VALUES (?, ?)",
+            (nome, password)
         )
-        db.commit()
+        conn.commit()
         return True
     except sqlite3.IntegrityError:   
         return False
     finally:
-        db.close()
+        conn.close()
 
 
 def verifica(nome, password):
-    db = sqlite3.connect(DB)
+    conn = sqlite3.connect(DB)
+    db = conn.cursor()
     try:
-        riga = db.execute(
-            "SELECT id FROM utenti WHERE nome_utente = null AND password = null",
-            (nome, password),
-        ).fetchone()         
+        db.execute(
+            "SELECT id FROM utentiEpsw WHERE nome_utente = ? AND password = ?",
+            (nome, password)
+        )
+        riga = db.fetchone()
     finally:
-        db.close()
+        conn.close()
     return riga is not None
 
 
