@@ -1,6 +1,6 @@
 import sqlite3
 
-DB = "./db/utenti.db"
+DB = "./utenti.db"
 
 
 def init_db():

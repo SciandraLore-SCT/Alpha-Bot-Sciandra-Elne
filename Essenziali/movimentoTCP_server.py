@@ -1,5 +1,5 @@
 import socket
-import Librerie.libAB as AB
+import libAB as AB
 import db_manager as db
 
 ab = AB.AlphaBot()
@@ -23,8 +23,9 @@ def autenticazione(conn):
             return False
 
         nome, psw = dati.split("\n", 1)
-        print(f"nome: {nome}\npassword: {psw}")
+        print(f"nome: {nome}\npassword: {psw}\n")
         if db.verifica(nome, psw):
+            print("accesso effettuato con:\nnome: {nome}\npassword: {psw}")
             conn.sendall("s".encode())
             return True
 

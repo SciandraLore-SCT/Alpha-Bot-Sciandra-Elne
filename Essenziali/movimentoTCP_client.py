@@ -10,6 +10,7 @@ N_TENTATIVI_LOGIN = 3
 
 def premiTasti(premuti, s):
     s.sendall(TASTO_USCITA_PROGRAMMA.encode())
+    print("> comincia a muoverti!")
     while True:
         def on_press(key):
             c = getattr(key, "char", None)
@@ -45,7 +46,9 @@ def autenticazione(s):
         risposta = s.recv(BUFFER).decode()
 
         if risposta == "s":
+            print("> autenticazione riuscita!")
             return True
+        print("> login fallito, username o password sbagliati...")
     return False
 
 
