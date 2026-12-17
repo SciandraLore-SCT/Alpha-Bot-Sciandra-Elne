@@ -2,6 +2,18 @@ import sqlite3
 
 DB = "./utenti.db"
 
+'''
+Idea di base rendere questo file un vero proprio "manager"
+che venga richiamato dal server e poi richiama a sua volta altri file 
+che portino a termine l'auth e altre cose lavorando sui DB, e magari 
+che ci lavori proprio lui? insomma che il tutto abbia una paevenza di 'sicurezza? possibile?
+
+quindi insomma, questo è solo il file che "esegue" per adesso altri file che sono più che specifichi 
+ovvero una "libreria" dedicata solo a fare l'autentificazione e alla creazione del db "utenti"
+n'altra dedicata solo per fare il controllo degli oggetti riconosciuti grazie ai sensori di prossimità (n'altra possibile idea difficile ma pur sempre possibile)
+
+'''
+
 
 def init_db():
     conn = sqlite3.connect(DB)
