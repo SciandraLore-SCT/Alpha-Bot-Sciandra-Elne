@@ -28,7 +28,7 @@ def init_db():
 
         CREATE TABLE IF NOT EXISTS log(
             idLog INTEGER NOT NULL,
-            data datetime NOT NULL,
+            data TEXT DEFAULT (datetime "now", "localtime")) NOT NULL,
             nome TEXT NOT NULL,
             psw TEXT NOT NULL,
             riuscito BLOB NOT NULL,
@@ -38,6 +38,10 @@ def init_db():
             ON UPDATE CASCADE
             ON DELETE SET NULL
         );
+        
+        INSERT INTO utentiEpsw (nome_utente, password) VALUES ("nick", "789456123"),("sciolla", "sciolla1");
+        --- inserimento dei due admin predefiniti
+
     """)
     conn.commit()
     conn.close()
@@ -71,6 +75,17 @@ def verifica(nome, password):
     finally:
         conn.close()
     return riga is not None
+
+def log_accessi(nome, password, ):
+    conn = sqlite3.connect(DB)
+    db = conn.cursor()
+    try:
+        db.execute(
+            "INSERT into og"
+        )
+        ...
+    finally:
+        ...
 
 
 if __name__ == "__main__":     ## se viene eseguito come .py da terminale permette l'aggiunta di nuovi utenti 
