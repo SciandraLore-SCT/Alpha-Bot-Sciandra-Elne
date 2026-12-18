@@ -71,27 +71,27 @@ def verifica(nome, password):
             "SELECT id FROM utentiEpsw WHERE nome_utente = ? AND password = ?",
             (nome, password)
         )
-        riga = db.fetchone()
+        id = db.fetchone()
+        log_accessi(nome, password, id)
     finally:
         conn.close()
-    return riga is not None
+    return id
 
-def log_accessi(nome, password, riuscito):
+def log_accessi(nome, password, id):
+
     conn = sqlite3.connect(DB)
     db = conn.cursor()
     try:
-        try:
+        if id == None:
             db.execute(
-
+                "INSERT INTO log (nome, psw, riuscito, idUtente) VALUES (?, ?, ?, ?)", (nome, password, False, None)
             )
-        finally:
-            conn.close()
-        db.execute(
-            "INSERT into og"
-        )
-        ...
+        else:
+            db.execute(
+                "INSERT INTO log (nome, psw, riuscito, idUtente) VALUES (?, ?, ?, ?)", (nome, password, True, id)
+            )
     finally:
-        ...
+        conn.close()
 
 
 if __name__ == "__main__":     ## se viene eseguito come .py da terminale permette l'aggiunta di nuovi utenti 
