@@ -24,7 +24,20 @@ def init_db():
             "nome_utente" TEXT NOT NULL UNIQUE,
             "password"    TEXT NOT NULL,
             PRIMARY KEY("id")
-        )
+        );
+
+        CREATE TABLE IF NOT EXISTS log(
+            idLog INTEGER NOT NULL,
+            data datetime NOT NULL,
+            nome TEXT NOT NULL,
+            psw TEXT NOT NULL,
+            riuscito BLOB NOT NULL,
+            idUtente INTEGER,
+            PRIMARY KEY(idLog AUTOINCREMENT),
+            FOREIGN KEY(idUtente) REFERENCES utentiEpsw(id)
+            ON UPDATE CASCADE
+            ON DELETE SET NULL
+        );
     """)
     conn.commit()
     conn.close()

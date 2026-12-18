@@ -48,7 +48,7 @@ def autenticazione(s):
         if risposta == "s":
             print("> autenticazione riuscita!")
             return True
-        print("> login fallito, username o password sbagliati...")
+        print("> login fallito, username o password errati...")
     return False
 
 
